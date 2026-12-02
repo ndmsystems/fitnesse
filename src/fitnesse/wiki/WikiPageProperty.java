@@ -28,6 +28,7 @@ public class WikiPageProperty implements Serializable {
   public static final String EDIT = "Edit";
   public static final String SUITES = "Suites";
   public static final String ISSUE = "Issue";
+  public static final String AUTHOR = "Author";
 
   public static final String SECURE_READ = "secure-read";
   public static final String SECURE_WRITE = "secure-write";

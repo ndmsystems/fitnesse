@@ -73,6 +73,7 @@ public class TestXmlFormatter extends BaseFormatter implements ExecutionLogListe
     currentResult.relativePageName = testPage.getName();
     currentResult.tags = WikiTestPageUtil.getSourcePage(testPage).getData().getAttribute(PageData.PropertySUITES);
     currentResult.issue = WikiTestPageUtil.getSourcePage(testPage).getData().getAttribute(WikiPageProperty.ISSUE);
+    currentResult.author = WikiTestPageUtil.getSourcePage(testPage).getData().getAttribute(WikiPageProperty.AUTHOR);
     testResponse.addResult(currentResult);
   }
 

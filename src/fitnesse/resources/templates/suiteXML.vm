@@ -21,6 +21,9 @@
     #if($testResult.issue)
     <issue>#escape($testResult.issue)</issue>
     #end
+    #if($testResult.author)
+    <author>#escape($testResult.author)</author>
+    #end
     #if($includeHtml)
     <content>#escape($testResult.content)</content>
     #end

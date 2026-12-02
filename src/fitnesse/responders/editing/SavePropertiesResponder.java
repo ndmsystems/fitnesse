@@ -61,6 +61,9 @@ public class SavePropertiesResponder extends BasicResponder {
 
     String issue = request.getInput("Issue");
     data.setOrRemoveAttribute(WikiPageProperty.ISSUE, issue);
+
+    String author = request.getInput("Author");
+    data.setOrRemoveAttribute(WikiPageProperty.AUTHOR, author);
   }
 
   private boolean isFullPropertiesUpdate(Request request) {
