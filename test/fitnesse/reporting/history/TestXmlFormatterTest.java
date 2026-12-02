@@ -31,6 +31,7 @@ import fitnesse.testsystems.TestSummary;
 import fitnesse.wiki.PageData;
 import fitnesse.wiki.WikiPage;
 import fitnesse.wiki.WikiPageDummy;
+import fitnesse.wiki.WikiPageProperty;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.xml.sax.SAXException;
@@ -64,6 +65,7 @@ public class TestXmlFormatterTest {
     FitNesseContext context = FitNesseUtil.makeTestContext();
     WikiTestPage page = new WikiTestPage(new WikiPageDummy("name", "content", null));
     page.getData().setAttribute(PageData.PropertySUITES, "tag1");
+    page.getData().setAttribute(WikiPageProperty.AUTHOR, "j.doe");
     WriterFactory writerFactory = mock(WriterFactory.class);
     final TestResult testResult = new TestResult();
     TestXmlFormatter formatter = new TestXmlFormatter(context , page.getSourcePage(), writerFactory) {
@@ -100,6 +102,7 @@ public class TestXmlFormatterTest {
     assertThat(testResult.runTimeInMillis, is("27"));
     assertThat(testResult.relativePageName, is(page.getName()));
     assertThat(testResult.tags, is("tag1"));
+    assertThat(testResult.author, is("j.doe"));
   }
 
   @Test

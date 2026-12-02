@@ -133,6 +133,7 @@ public class PropertiesResponderTest {
     WikiPageProperty properties = data.getProperties();
     properties.set(WikiPageProperty.HELP, "help text");
     properties.set(WikiPageProperty.SUITES, "foo,bar");
+    properties.set(WikiPageProperty.AUTHOR, "j.doe");
     page.commit(data);
 
     MockRequest request = new MockRequest();
@@ -146,6 +147,7 @@ public class PropertiesResponderTest {
     JSONObject jsonObject = new JSONObject(jsonText);
 
     assertEquals("help text", jsonObject.getString("Help"));
+    assertEquals("j.doe", jsonObject.getString("Author"));
     JSONArray suites = jsonObject.getJSONArray("Suites");
     assertEquals("foo", suites.getString(0));
     assertEquals("bar", suites.getString(1));

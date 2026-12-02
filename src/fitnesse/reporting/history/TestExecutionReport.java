@@ -60,6 +60,7 @@ public class TestExecutionReport extends ExecutionReport {
     result.relativePageName = XmlUtil.getTextValue(xmlResult, "relativePageName");
     result.tags = XmlUtil.getTextValue(xmlResult, "tags");
     result.issue = XmlUtil.getTextValue(xmlResult, "issue");
+    result.author = XmlUtil.getTextValue(xmlResult, "author");
     result.dateString = XmlUtil.getTextValue(xmlResult, "date");
     result.runTimeInMillis = XmlUtil.getTextValue(xmlResult, "runTimeInMillis");
 
@@ -138,6 +139,7 @@ public class TestExecutionReport extends ExecutionReport {
     public List<InstructionResult> instructions = new ArrayList<>();
     public String tags;
     public String issue;
+    public String author;
     public String dateString;
     public long startTime;
     public String runTimeInMillis;
@@ -192,6 +194,14 @@ public class TestExecutionReport extends ExecutionReport {
 
     public void setIssue(String issue) {
       this.issue = issue;
+    }
+
+    public String getAuthor() {
+      return author;
+    }
+
+    public void setAuthor(String author) {
+      this.author = author;
     }
 
     public TestSummary getTestSummary() {

@@ -57,6 +57,7 @@ import static fitnesse.wiki.WikiPageProperty.SECURE_READ;
 import static fitnesse.wiki.WikiPageProperty.SECURE_TEST;
 import static fitnesse.wiki.WikiPageProperty.SECURE_WRITE;
 import static fitnesse.wiki.WikiPageProperty.ISSUE;
+import static fitnesse.wiki.WikiPageProperty.AUTHOR;
 import static fitnesse.wiki.WikiPageProperty.SUITES;
 import static fitnesse.wiki.WikiPageProperty.VERSIONS;
 import static fitnesse.wiki.WikiPageProperty.WHERE_USED;
@@ -120,6 +121,9 @@ public class PropertiesResponder implements SecureResponder {
     }
     if (pageData.hasAttribute(ISSUE)) {
       jsonObject.put(ISSUE, pageData.getAttribute(ISSUE));
+    }
+    if (pageData.hasAttribute(AUTHOR)) {
+      jsonObject.put(AUTHOR, pageData.getAttribute(AUTHOR));
     }
     return jsonObject;
   }

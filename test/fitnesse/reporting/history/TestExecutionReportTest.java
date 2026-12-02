@@ -52,6 +52,7 @@ public class TestExecutionReportTest {
     result.exceptions = "4";
     result.relativePageName = "relativePageName";
     result.tags = "tags";
+    result.author = "j.doe";
     result.dateString = "2015-12-07T17:12:11+01:00";
     result.runTimeInMillis = "234";
     expected.addResult(result);
@@ -71,6 +72,7 @@ public class TestExecutionReportTest {
     serializeAndDeserialize();
     assertEquals(1, actual.getResults().size());
     assertEquals("234", actual.getResults().get(0).runTimeInMillis);
+    assertEquals("j.doe", actual.getResults().get(0).author);
   }
 
   @Test

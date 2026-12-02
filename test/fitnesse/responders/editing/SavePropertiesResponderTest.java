@@ -45,6 +45,7 @@ public class SavePropertiesResponderTest {
     request.addInput(WikiPageProperty.SECURE_READ, "on");
     request.addInput("Suites", "Suite A, Suite B");
     request.addInput("HelpText", "Help text literal");
+    request.addInput("Author", "j.doe");
     request.setResource(PAGE_NAME);
   }
 
@@ -65,6 +66,7 @@ public class SavePropertiesResponderTest {
     assertTrue(data.hasAttribute(WikiPageProperty.PRUNE));
     assertEquals("Suite A, Suite B", data.getAttribute(WikiPageProperty.SUITES));
     assertEquals("Help text literal", data.getAttribute(WikiPageProperty.HELP));
+    assertEquals("j.doe", data.getAttribute(WikiPageProperty.AUTHOR));
 
     assertEquals(303, response.getStatus());
     assertEquals("/" + PAGE_NAME, response.getHeader("Location"));
@@ -74,12 +76,14 @@ public class SavePropertiesResponderTest {
     createRequest();
     request.addInput("Suites", "");
     request.addInput("HelpText", "");
+    request.addInput("Author", "");
 
     responder.makeResponse(context, request);
 
     PageData data = page.getData();
     assertFalse("should not have help attribute", data.hasAttribute(WikiPageProperty.HELP));
     assertFalse("should not have suites attribute", data.hasAttribute(WikiPageProperty.SUITES));
+    assertFalse("should not have author attribute", data.hasAttribute(WikiPageProperty.AUTHOR));
   }
 
   @Test
